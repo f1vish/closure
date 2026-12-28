@@ -1,15 +1,4 @@
-function createLimiter(limit) {
-  let callsCount = 0;
-
-  return function (...args) {
-    if (callsCount >= limit) {
-      return "limit has been reached";
-    }
-
-    callsCount += 1;
-    return args;
-  };
-}
+const createLimiter = (limit, callsCount = 0) => () => callsCount < limit ? (callsCount++, "ok") : "Error";
 
 const limited = createLimiter(2);
 
