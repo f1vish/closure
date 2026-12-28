@@ -1,4 +1,7 @@
-const createLimiter = (limit, callsCount = 0) => () => callsCount < limit ? (callsCount++, "ok") : "Error";
+const createLimiter =
+  (limit, callsCount = 0) =>
+  () =>
+    callsCount < limit ? (callsCount++, "ok") : "Error";
 
 const limited = createLimiter(2);
 
